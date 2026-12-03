@@ -45,9 +45,9 @@ The project uses the Astronomer Airflow runtime declared in the Dockerfile and a
    astro dev start
    ```
 
-3. Configure these Airflow connections in the local Airflow UI:
+3. The local Postgres service uses `POSTGRES_PASSWORD` from your environment (default: `local_dev_only`). Set a stronger value before sharing the environment. Configure these Airflow connections in the local Airflow UI:
    - `open_meteo_api`: HTTP connection for `https://api.open-meteo.com`
-   - `postgres_default`: PostgreSQL connection matching the local Postgres service in `docker-compose.yml`
+   - `postgres_default`: PostgreSQL connection to host `postgres`, port `5432`, database `postgres`, user `postgres`, and the same password configured by `POSTGRES_PASSWORD`
 4. Enable `weather_etl_pipeline` in the Airflow UI and trigger a run.
 5. Query the `weather_data` table to inspect inserted records.
 
